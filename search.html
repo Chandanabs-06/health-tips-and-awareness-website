@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Disease</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Search Disease</h1>
+<a href="index.html">Home</a>
+</header>
+
+<div class="container">
+<img src="image 6.jpeg" class="page-image"">
+
+<input type="text" id="searchInput"
+placeholder="Enter disease or symptom">
+
+<button onclick="searchDisease()">Search</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+const diseases = [
+{
+name:"Diabetes",
+symptoms:"Frequent urination, thirst",
+solution:"Insulin therapy and diet control",
+tips:"Avoid sugar and exercise daily"
+},
+{
+name:"Asthma",
+symptoms:"Breathing difficulty",
+solution:"Inhalers",
+tips:"Avoid dust and smoke"
+},
+{
+name:"Dengue",
+symptoms:"High fever, joint pain",
+solution:"Fluids and rest",
+tips:"Prevent mosquito bites"
+},
+{
+name:"Hypertension",
+symptoms:"High blood pressure",
+solution:"BP medicines",
+tips:"Reduce salt intake"
+},
+{
+name:"Tuberculosis",
+symptoms:"Long cough",
+solution:"Antibiotics",
+tips:"Complete medicine course"
+}
+];
+
+function searchDisease(){
+let key = document.getElementById("searchInput").value.toLowerCase();
+let output = "";
+
+diseases.forEach(d => {
+if(d.name.toLowerCase().includes(key) || d.symptoms.toLowerCase().includes(key)){
+output += `
+<div class="card">
+<h2>${d.name}</h2>
+<p><b>Symptoms:</b> ${d.symptoms}</p>
+<p><b>Solution:</b> ${d.solution}</p>
+<p><b>Tips:</b> ${d.tips}</p>
+</div>
+`;
+}
+});
+
+document.getElementById("result").innerHTML =
+output || "<div class='card'>No disease found</div>";
+}
+</script>
+
+</body>
+</html>
